@@ -1,0 +1,51 @@
+StatelessWidget
+يعني القيمة اللي بيعرضها ثابتة ومش هتتغير طول ما الواجهة شغالة.
+بيستخدم في الحاجات اللي مش بتتغير زي:
+النصوص الثابتة.
+الأيقونات.
+الأزرار اللي ملهاش أي تحديث داخلي.
+
+ مثال:
+
+class MyText extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Text("Hello World");
+  }
+}
+
+ StatefulWidget
+بيبقى معاه حالة (State) تتغير أثناء تشغيل التطبيق.
+لو الحالة اتغيرت → الواجهة (UI) تتحدّث تلقائيًا.
+بيستخدم في الحاجات اللي بتتغير زي:
+عداد (Counter).
+فورم إدخال بيانات.
+تغيير لون، حجم أو أي خاصية بالضغط أو السحب.
+
+ مثال:
+
+class CounterApp extends StatefulWidget {
+  @override
+  _CounterAppState createState() => _CounterAppState();
+}
+
+class _CounterAppState extends State<CounterApp> {
+  int counter = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Text("Counter: $counter"),
+        ElevatedButton(
+          onPressed: () {
+            setState(() {
+              counter++;
+            });
+          },
+          child: Text("Increase"),
+        ),
+      ],
+    );
+  }
+}
